@@ -1,0 +1,13 @@
+.git
+.gitattributes
+.github
+.gitignore
+.releaseignore
+version.json
+src
+build.mjs
+package.json
+package-lock.json
+tsconfig.json
+node_modules
+*.map
