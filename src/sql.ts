@@ -24,14 +24,16 @@ function toPreparedResult(result: RowDataPacket[] | ResultSetHeader): PreparedRe
 	return { insertId: result.insertId, affectedRows: result.affectedRows }
 }
 
-export async function select(sql: string, values: ExecuteValues[]): Promise<QueryResult> {
-	const [rows] = await requirePool().execute<RowDataPacket[]>(sql, values)
+export async function select(sql: string, values: ExecuteValues[], prepared: boolean): Promise<QueryResult> {
+	const pool = requirePool()
+	const [rows] = prepared ? await pool.execute<RowDataPacket[]>(sql, values) : await pool.query<RowDataPacket[]>(sql, values)
 
 	return { rows: rows as Record<string, unknown>[] }
 }
 
-export async function mutate(sql: string, values: ExecuteValues[]): Promise<MutationResult> {
-	const [result] = await requirePool().execute<ResultSetHeader>(sql, values)
+export async function mutate(sql: string, values: ExecuteValues[], prepared: boolean): Promise<MutationResult> {
+	const pool = requirePool()
+	const [result] = prepared ? await pool.execute<ResultSetHeader>(sql, values) : await pool.query<ResultSetHeader>(sql, values)
 
 	return { insertId: result.insertId, affectedRows: result.affectedRows }
 }
