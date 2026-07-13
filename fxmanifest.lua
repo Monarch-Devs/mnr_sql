@@ -4,7 +4,7 @@ game 'gta5'
 name 'mnr_sql'
 description 'Database communication API with MySQL'
 author 'IlMelons'
-version '0.1.0'
+version '0.2.0'
 repository 'https://github.com/Monarch-Devs/mnr_sql'
 
 node_version '22'
