@@ -1,4 +1,4 @@
-import { registerBridge } from './bridge'
+import { registerBridge } from './fivem'
 import { connect, disconnect } from './pool'
 import { logError } from './logger'
 
